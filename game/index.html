@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Moon Duel — a lantern-lit card duel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23f2c14e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true">
+  <div class="moon"></div>
+  <div class="lantern l1"></div><div class="lantern l2"></div>
+  <div class="lantern l3"></div><div class="lantern l4"></div>
+  <div class="roofs"></div>
+</div>
+
+<main id="app">
+  <!-- Title screen -->
+  <section id="screen-title" class="screen">
+    <p class="kicker">A LANTERN-LIT CARD DUEL</p>
+    <h1 class="game-title">Paper Moon<br><span>Duel</span></h1>
+    <p class="tagline">You are the Moonkeeper. The Ink Fox has stolen the last
+      paper moon — win it back, one glowing card at a time.</p>
+    <div class="title-cards" id="title-cards" aria-hidden="true"></div>
+    <div class="difficulty" role="group" aria-label="Difficulty">
+      <button data-diff="story">Story<small>Fox at 20 life</small></button>
+      <button data-diff="standard" class="picked">Standard<small>Fox at 26 life</small></button>
+      <button data-diff="master">Master<small>Fox at 34 life, sharper</small></button>
+    </div>
+    <div class="title-actions">
+      <button id="btn-start" class="big-btn">Start the duel</button>
+      <button id="btn-how" class="ghost-btn">How to play</button>
+    </div>
+    <p class="hint-line">Mouse or keys 1–7 to pick a card · Space ends your turn · H for help</p>
+  </section>
+
+  <!-- Battle screen -->
+  <section id="screen-battle" class="screen hidden">
+    <header id="enemy-bar">
+      <div class="hero enemy-hero" id="enemy-hero" title="The Ink Fox">
+        <div class="hero-face fox-face">🦊</div>
+        <div class="hero-meta">
+          <strong>The Ink Fox</strong>
+          <span class="hero-sub" id="enemy-intent">Intent: watching you…</span>
+        </div>
+        <div class="hero-stats">
+          <span class="stat life" id="enemy-life">30</span>
+          <span class="stat shield hidden" id="enemy-shield">0</span>
+          <span class="stat deck" id="enemy-deck">20</span>
+        </div>
+      </div>
+      <div id="enemy-hand" aria-label="Opponent hand"></div>
+      <div class="bar-tools">
+        <button id="btn-sound" class="tool-btn" title="Sound on/off">♪</button>
+        <button id="btn-help" class="tool-btn" title="Help (H)">?</button>
+        <button id="btn-quit" class="tool-btn" title="Back to title">✕</button>
+      </div>
+    </header>
+
+    <div id="board">
+      <div class="board-row" id="enemy-board"></div>
+      <div id="table-strip">
+        <div id="phase-banner"></div>
+        <div id="log" aria-live="polite"></div>
+        <div id="turn-banner"></div>
+      </div>
+      <div class="board-row" id="player-board"></div>
+    </div>
+
+    <footer id="player-bar">
+      <div class="hero player-hero" id="player-hero">
+        <div class="hero-face keeper-face">🌙</div>
+        <div class="hero-meta">
+          <strong>Moonkeeper</strong>
+          <span class="hero-sub" id="player-sub">Your move</span>
+        </div>
+        <div class="hero-stats">
+          <span class="stat life" id="player-life">30</span>
+          <span class="stat shield hidden" id="player-shield">0</span>
+          <span class="stat deck" id="player-deck">20</span>
+        </div>
+      </div>
+      <div id="energy" aria-label="Lantern light"></div>
+      <div id="player-hand" aria-label="Your hand"></div>
+      <div class="turn-tools">
+        <button id="btn-kindle" class="kindle-btn" title="Spend 2 light, draw a card (once a turn)">
+          Kindle<small>2 light · draw</small>
+        </button>
+        <button id="btn-end" class="end-btn">End turn</button>
+      </div>
+    </footer>
+    <div id="prompt" class="hidden"></div>
+  </section>
+
+  <!-- Result screen -->
+  <section id="screen-result" class="screen hidden">
+    <p class="kicker" id="result-kicker">THE DUEL IS DONE</p>
+    <h2 class="result-title" id="result-title">Victory</h2>
+    <div class="result-moon" id="result-moon">🌕</div>
+    <p class="tagline" id="result-text"></p>
+    <div class="result-stats" id="result-stats"></div>
+    <div class="title-actions">
+      <button id="btn-again" class="big-btn">Duel again</button>
+      <button id="btn-home" class="ghost-btn">Title screen</button>
+    </div>
+  </section>
+
+  <!-- Help overlay -->
+  <div id="help" class="hidden" role="dialog" aria-label="How to play">
+    <div class="help-card">
+      <h2>How to play</h2>
+      <ul>
+        <li><b>Goal:</b> bring the Ink Fox to 0 life (26 on Standard) before it does the same to you.</li>
+        <li><b>Lantern light</b> pays for cards. It grows by 1 each of your turns (up to 7) and refills.</li>
+        <li><b>Moon phase</b> turns each round: Ember ▲, Tide ●, Leaf ◆, Star ✦.
+          Cards of the glowing suit cost <b>1 less</b> — plan your hand around the moon.</li>
+        <li><b>Allies</b> wait a turn before attacking unless they are <b>Swift</b>.
+          Click an ally, then click its target. <b>Guard</b> allies must be attacked first.</li>
+        <li><b>Ward</b> swallows the first hit. <b>Drain</b> heals your hero when it strikes.
+          <b>Spark</b> zaps the Fox the moment it arrives.</li>
+        <li><b>Kindle</b> (2 light, once a turn) draws a card. The Fox's <b>intent</b> is
+          written under its name — read it and counter.</li>
+        <li>Keys: <b>1–7</b> pick a card, <b>Space</b> end turn, <b>Esc</b> cancel, <b>H</b> help.</li>
+      </ul>
+      <button id="btn-close-help" class="big-btn">Back to the duel</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
