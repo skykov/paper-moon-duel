@@ -1,3 +1,8 @@
+![make.fun](https://make.fun/badge/best-card-game-20261218-0000.svg)
+![rank](https://make.fun/badge/best-card-game-20261218-0000/skykov/paper-moon-duel/rank.svg)
+![reward](https://make.fun/badge/best-card-game-20261218-0000/skykov/paper-moon-duel/reward.svg)
+Entered in [Make the best card game](https://make.fun/bounty/best-card-game-20261218-0000) on make.fun.
+
 # Paper Moon Duel — a lantern-lit card duel
 
 You are the **Moonkeeper**. The Ink Fox has stolen the last paper moon from
